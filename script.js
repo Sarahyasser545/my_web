@@ -17,6 +17,112 @@ var demoProducts=[
 
 var allProducts=demoProducts;
 
+// رابط Google Sheets
+var SHEET_URL="https://docs.google.com/spreadsheets/d/1UHyxTTKjgcsRLuGt785ekHSt9FbvYOMgBpQmJRjw-ME/export?format=csv";
+
+// قراءة CSV حتى لو فيه فواصل داخل أسماء المنتجات أو الروابط
+function parseCSV(csv){
+    var rows=[];
+    var row=[];
+    var value='';
+    var insideQuotes=false;
+
+    for(var i=0;i<csv.length;i++){
+        var char=csv[i];
+
+        if(char==='"'){
+            if(insideQuotes && csv[i+1]==='"'){
+                value+='"';
+                i++;
+            }else{
+                insideQuotes=!insideQuotes;
+            }
+        }else if(char===',' && !insideQuotes){
+            row.push(value.trim());
+            value='';
+        }else if((char==='\n'||char==='\r') && !insideQuotes){
+            if(char==='\r' && csv[i+1]==='\n')i++;
+            row.push(value.trim());
+
+            if(row.some(function(v){return v!=='';})){
+                rows.push(row);
+            }
+
+            row=[];
+            value='';
+        }else{
+            value+=char;
+        }
+    }
+
+    if(value!=='' || row.length>0){
+        row.push(value.trim());
+        if(row.some(function(v){return v!=='';})){
+            rows.push(row);
+        }
+    }
+
+    return rows;
+}
+
+// تحميل المنتجات من Google Sheets
+async function loadProducts(){
+    try{
+        var response=await fetch(SHEET_URL);
+
+        if(!response.ok){
+            throw new Error("فشل تحميل المنتجات من الشيت");
+        }
+
+        var csv=await response.text();
+        var rows=parseCSV(csv);
+
+        if(rows.length<2){
+            throw new Error("الشيت مفيهوش منتجات");
+        }
+
+        var headers=rows[0].map(function(h){
+            return h.trim().replace(/^\uFEFF/,"");
+        });
+
+        var products=rows.slice(1).map(function(row){
+            var product={};
+
+            headers.forEach(function(header,index){
+                product[header]=row[index]||'';
+            });
+
+            return {
+                id:product.id,
+                name:product.name,
+                price:Number(product.price)||0,
+                oldPrice:Number(product.oldPrice)||0,
+                category:product.category,
+                image:product.image,
+                stock:Number(product.stock)||0
+            };
+        });
+
+        var validProducts=products.filter(function(p){
+            return p.id && p.name;
+        });
+
+        if(!validProducts.length){
+            throw new Error("مفيش منتجات صالحة في الشيت");
+        }
+
+        allProducts=validProducts;
+        console.log("تم تحميل المنتجات من Google Sheets:",allProducts);
+
+    }catch(error){
+        console.error("مشكلة في تحميل المنتجات:",error);
+        allProducts=demoProducts;
+        console.log("تم عرض المنتجات التجريبية بدل منتجات الشيت");
+    }
+
+    renderGrid();
+}
+
 var CATS=[
 {name:'سيارات',icon:'🚗'},{name:'دباديب',icon:'🧸'},{name:'ذكاء',icon:'🧩'},
 {name:'رسم',icon:'🎨'},{name:'صغار',icon:'🍼'},{name:'تعليمية',icon:'📚'},{name:'عروض',icon:'🔥'}
@@ -93,4 +199,8 @@ return false;
 
 function subscribe(e){e.preventDefault();showToast('✅ تم الاشتراك بنجاح!');return false;}
 function showToast(m){var t=document.getElementById('toast');t.innerText=m;t.classList.add('show');setTimeout(function(){t.classList.remove('show');},2500);}
-saveCart();renderCats();renderGrid();
+
+saveCart();
+renderCats();
+renderGrid();
+loadProducts();
