@@ -1,234 +1,919 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#6d3bd1">
+
     <title>لملم وتوتة | عالم الألعاب</title>
-    
-    <!-- خط تجوال العربي -->
-    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
-    <!-- مكتبة الأيقونات -->
+
+    <!-- الخطوط -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- الأيقونات -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <!-- ملف التنسيق الخاص بنا -->
+
+    <!-- ملف التصميم -->
     <link rel="stylesheet" href="style.css">
+
 </head>
+
 <body>
 
     <!-- الشريط العلوي -->
-    <div class="topbar">
-        <div class="container">
-            <div class="topbar-left">
-                <span><i class="fas fa-truck"></i> شحن سريع لجميع المحافظات</span>
-                <span><i class="fas fa-undo"></i> إرجاع خلال 30 يوم</span>
-            </div>
-            <div class="topbar-right">
-                <a href="https://wa.me/201279544201" target="_blank"><i class="fab fa-whatsapp"></i> تتبع طلبك</a>
-                <a href="https://wa.me/201279544201" target="_blank">مركز المساعدة</a>
-            </div>
+    <div class="top-strip">
+
+        <div class="container strip-inner">
+
+            <span>
+                <i class="fa-solid fa-truck-fast"></i>
+                شحن سريع لجميع المحافظات
+            </span>
+
+            <span>
+                <i class="fa-solid fa-shield-heart"></i>
+                ألعاب مختارة بعناية
+            </span>
+
+            <a href="https://wa.me/201279544201" target="_blank">
+                <i class="fa-brands fa-whatsapp"></i>
+                محتاج مساعدة؟ كلمنا
+            </a>
+
         </div>
+
     </div>
 
-    <!-- رأس الموقع -->
-    <header class="header">
-        <div class="container">
-            <div class="logo">
-                <i class="fas fa-star logo-icon"></i>
-                لملم وتوتة
-            </div>
-            
-            <div class="search">
-                <input type="text" id="searchInput" placeholder="ابحث عن لعبة..." onkeyup="doSearch()">
-                <button><i class="fas fa-search"></i></button>
+
+    <!-- الهيدر -->
+    <header class="site-header">
+
+        <div class="container header-main">
+
+            <!-- اللوجو -->
+            <a class="brand" href="#" aria-label="لملم وتوتة">
+
+                <span class="brand-star">★</span>
+
+                <span class="brand-name">
+                    لملم <b>وتوتة</b>
+                    <small>عالم من اللعب والمرح</small>
+                </span>
+
+            </a>
+
+
+            <!-- البحث -->
+            <label class="search-box">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                <input
+                    id="searchInput"
+                    type="search"
+                    placeholder="دور على لعبتك المفضلة..."
+                    oninput="doSearch()"
+                >
+
+                <span class="search-hint">ابحث</span>
+
+            </label>
+
+
+            <!-- أزرار الهيدر -->
+            <div class="header-actions">
+
+                <a
+                    class="head-action youtube-action"
+                    href="https://www.youtube.com/@لملموتوتة"
+                    target="_blank"
+                >
+
+                    <i class="fa-brands fa-youtube"></i>
+
+                    <span>قناتنا</span>
+
+                </a>
+
+
+                <button
+                    class="head-action cart-trigger"
+                    onclick="openCart()"
+                >
+
+                    <span class="cart-icon">
+
+                        <i class="fa-solid fa-basket-shopping"></i>
+
+                        <b id="cartCount">0</b>
+
+                    </span>
+
+                    <span>السلة</span>
+
+                </button>
+
             </div>
 
-            <div class="header-icons">
-                <div class="hicon"><i class="far fa-user"></i><span>حسابي</span></div>
-                <div class="hicon"><i class="far fa-heart"></i><span>المفضلة</span></div>
-                <div class="hicon" onclick="openCart()">
-                    <i class="fas fa-shopping-cart"></i>
-                    <span>السلة</span>
-                    <span class="badge" id="cartCount">0</span>
-                </div>
-            </div>
         </div>
+
+
+        <!-- قائمة الأقسام -->
+        <nav class="main-nav">
+
+            <div class="container nav-inner">
+
+                <a
+                    class="nav-home active"
+                    href="#"
+                    onclick="filterCat('الكل');return false;"
+                >
+
+                    <i class="fa-solid fa-house"></i>
+                    الرئيسية
+
+                </a>
+
+                <a href="#categories">الأقسام</a>
+
+                <a href="#products">كل الألعاب</a>
+
+                <a
+                    href="#"
+                    onclick="filterCat('عروض');return false;"
+                >
+                    العروض <em>HOT</em>
+                </a>
+
+                <a
+                    href="#"
+                    onclick="filterCat('سيارات');return false;"
+                >
+                    سيارات
+                </a>
+
+                <a
+                    href="#"
+                    onclick="filterCat('دباديب');return false;"
+                >
+                    دباديب
+                </a>
+
+                <a
+                    href="#"
+                    onclick="filterCat('ذكاء');return false;"
+                >
+                    ألعاب ذكاء
+                </a>
+
+                <a
+                    href="#"
+                    onclick="filterCat('تعليمية');return false;"
+                >
+                    تعليمية
+                </a>
+
+            </div>
+
+        </nav>
+
     </header>
 
-    <!-- قائمة التنقل -->
-    <nav class="nav">
-        <div class="container">
-            <a href="#" class="active" onclick="filterCat('الكل');return false;"><i class="fas fa-th"></i> الأقسام</a>
-            <a href="#products">منتجات جديدة</a>
-            <a href="#" onclick="filterCat('عروض');return false;">العروض <span class="hot">HOT</span></a>
-            <a href="#" onclick="filterCat('سيارات');return false;">سيارات</a>
-            <a href="#" onclick="filterCat('دباديب');return false;">دباديب</a>
-            <a href="#" onclick="filterCat('ذكاء');return false;">ألعاب ذكاء</a>
-            <a href="#" onclick="filterCat('رسم');return false;">رسم وإبداع</a>
-            <a href="#" onclick="filterCat('تعليمية');return false;">تعليمية</a>
-            <a href="https://www.youtube.com/@%D9%84%D9%85%D9%84%D9%85%D9%88%D8%AA%D9%88%D8%AA%D9%87" target="_blank"><i class="fab fa-youtube" style="color:#e63946"></i> القناة</a>
-        </div>
-    </nav>
 
-    <!-- واجهة الترحيب مع الصورة 3D -->
-    <div class="hero">
-        <div class="container">
-            <div class="hero-text">
-                <div class="hero-tag">جودة · مرح · كل يوم</div>
-                <h1>كل اللي طفلك بيحبه<br><span>في مكان واحد</span></h1>
-                <p>اكتشف عالم لملم وتوتة السحري — ألعاب أصلية وآمنة بأفضل الأسعار وتوصيل لباب البيت 💜</p>
-                <button class="btn-dark" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">
-                    تسوق الآن <i class="fas fa-arrow-left"></i>
-                </button>
-                
-                <div class="hero-trust">
-                    <div><i class="fas fa-lock"></i> دفع عند الاستلام</div>
-                    <div><i class="fas fa-medal"></i> جودة مضمونة</div>
-                    <div><i class="fas fa-shipping-fast"></i> توصيل سريع</div>
+    <!-- المحتوى الرئيسي -->
+    <main>
+
+
+        <!-- الواجهة الرئيسية -->
+        <section class="hero container">
+
+            <div class="hero-copy">
+
+                <div class="eyebrow">
+
+                    <span>✦</span>
+
+                    أهلاً بيك في عالمنا
+
+                    <span>✦</span>
+
                 </div>
-            </div>
-            
-            <div class="hero-art">
-                <!-- الصورة الترحيبية 3D -->
-                <img src="https://i.postimg.cc/52c8zwz1/tsmym-shkhsyat-thlathyt-alabʿad-trhybyt-74dd177a.png" alt="لملم وتوتة" class="hero-3d-img">
-                <div class="glow-bg"></div>
-            </div>
-        </div>
-    </div>
 
-    <!-- الأقسام (الأيقونات 3D) -->
-    <div class="section">
-        <div class="sec-head">
-            <h2>تسوق حسب القسم</h2>
-            <a onclick="filterCat('الكل')">عرض الكل <i class="fas fa-arrow-left"></i></a>
-        </div>
-        <div class="cats" id="catsRow">
-            <!-- الأيقونات هتظهر هنا تلقائياً من script.js -->
-        </div>
-    </div>
 
-    <!-- العروض -->
-    <div class="section" style="padding-top:10px">
-        <div class="deals">
-            <div class="deal deal1">
-                <div class="dtag">عرض اليوم</div>
-                <h3>خصم حتى 60%</h3>
-                <p>على مجموعة مختارة من الألعاب</p>
-                <div class="dlink" onclick="filterCat('عروض')">تسوق العروض <i class="fas fa-arrow-left"></i></div>
-                <div class="dicon">🎁</div>
+                <h1>
+
+                    اللعب هنا
+
+                    <br>
+
+                    <span>له طعم تاني!</span>
+
+                </h1>
+
+
+                <p>
+
+                    مع لملم وتوتة، كل لعبة حكاية جديدة.
+                    اكتشف ألعاب ممتعة وتعليمية تخلي وقت طفلك أحلى.
+
+                </p>
+
+
+                <div class="hero-buttons">
+
+                    <a class="btn btn-yellow" href="#products">
+
+                        اكتشف الألعاب
+
+                        <i class="fa-solid fa-arrow-left"></i>
+
+                    </a>
+
+
+                    <a
+                        class="btn btn-outline"
+                        href="https://www.youtube.com/@لملموتوتة"
+                        target="_blank"
+                    >
+
+                        <i class="fa-brands fa-youtube"></i>
+
+                        شوف قناتنا
+
+                    </a>
+
+                </div>
+
+
+                <div class="hero-benefits">
+
+                    <span>
+                        <i class="fa-solid fa-check"></i>
+                        دفع عند الاستلام
+                    </span>
+
+                    <span>
+                        <i class="fa-solid fa-check"></i>
+                        جودة مضمونة
+                    </span>
+
+                    <span>
+                        <i class="fa-solid fa-check"></i>
+                        توصيل سريع
+                    </span>
+
+                </div>
+
             </div>
-            <div class="deal deal2">
-                <div class="dtag">وصل حديثاً</div>
-                <h3>ألعاب جديدة</h3>
-                <p>أحدث المنتجات اللي نزلت المتجر</p>
-                <div class="dlink" onclick="filterCat('الكل')">استكشف <i class="fas fa-arrow-left"></i></div>
-                <div class="dicon">🚗</div>
+
+
+            <!-- منطقة الشخصيات -->
+            <div class="hero-visual">
+
+                <div class="hero-spark spark-a">✦</div>
+
+                <div class="hero-spark spark-b">★</div>
+
+
+                <div class="mascot-frame">
+
+                    <img
+                        src="assets/mascots-banner.jpg"
+                        alt="شخصيات لملم وتوتة"
+                    >
+
+                    <div class="mascot-caption">
+
+                        <span>يلا نلعب؟</span>
+
+                        <b>أكيد! 🎈</b>
+
+                    </div>
+
+                </div>
+
+
+                <div class="floating-toy toy-one">🧸</div>
+
+                <div class="floating-toy toy-two">🚀</div>
+
+                <div class="floating-toy toy-three">🎁</div>
+
             </div>
-            <div class="deal deal3">
-                <div class="dtag">حصري على واتساب</div>
-                <h3 style="color:#fff">خصم إضافي 10%</h3>
-                <p>اطلب دلوقتي واستفاد بالعرض</p>
-                <div class="dlink" onclick="openCart()">اطلب الآن <i class="fas fa-arrow-left"></i></div>
-                <div class="dicon">%</div>
+
+
+            <div class="hero-cloud cloud-one"></div>
+
+            <div class="hero-cloud cloud-two"></div>
+
+        </section>
+
+
+
+        <!-- الأقسام -->
+        <section
+            class="container category-section"
+            id="categories"
+        >
+
+            <div class="section-heading">
+
+                <div>
+
+                    <span class="mini-label">
+                        اختار مغامرتك
+                    </span>
+
+                    <h2>
+                        هتلعب بإيه النهارده؟ 🎨
+                    </h2>
+
+                </div>
+
+
+                <a href="#products" class="see-all">
+
+                    كل الألعاب
+
+                    <i class="fa-solid fa-arrow-left"></i>
+
+                </a>
+
             </div>
-        </div>
-    </div>
 
-    <!-- المنتجات -->
-    <div class="section" id="products">
-        <div class="sec-head">
-            <h2 id="gridTitle">الأكثر طلباً 🔥</h2>
-            <a onclick="filterCat('الكل')">عرض الكل <i class="fas fa-arrow-left"></i></a>
-        </div>
-        <div class="grid" id="grid">
-            <div class="empty-msg">⏳ جاري تحميل الألعاب...</div>
-        </div>
-    </div>
 
-    <!-- المميزات -->
-    <div class="feats">
-        <div class="container">
-            <div class="feat"><i class="fas fa-truck"></i><div><h5>شحن سريع</h5><p>لجميع المحافظات</p></div></div>
-            <div class="feat"><i class="fas fa-undo-alt"></i><div><h5>إرجاع سهل</h5><p>خلال 30 يوم</p></div></div>
-            <div class="feat"><i class="fas fa-hand-holding-usd"></i><div><h5>دفع عند الاستلام</h5><p>ادفع لما تستلم</p></div></div>
-            <div class="feat"><i class="fas fa-headset"></i><div><h5>دعم واتساب</h5><p>24/7 نرد عليك</p></div></div>
-        </div>
-    </div>
+            <!-- الأقسام يتم تحميلها من JavaScript -->
+            <div
+                class="category-row"
+                id="catsRow"
+            ></div>
 
-    <!-- النشرة البريدية -->
-    <div class="news">
-        <div>
-            <h3>📬 اشترك في عروضنا</h3>
-            <p>وصلك أول بأول بكل جديد وخصومات حصرية</p>
-        </div>
-        <form onsubmit="return subscribe(event)">
-            <input type="email" placeholder="اكتب بريدك الإلكتروني" required>
-            <button type="submit">اشترك</button>
-        </form>
-    </div>
+        </section>
+
+
+
+        <!-- العروض -->
+        <section class="container promo-grid">
+
+
+            <!-- العرض الأول -->
+            <article class="promo-card promo-yellow">
+
+                <div class="promo-copy">
+
+                    <span class="promo-label">
+                        عروض متتفوتش
+                    </span>
+
+                    <h3>
+                        فرحة كبيرة
+                        <br>
+                        وسعر صغير!
+                    </h3>
+
+                    <p>
+                        شوف الألعاب اللي عليها خصومات
+                    </p>
+
+                    <button onclick="filterCat('عروض')">
+
+                        تسوق العروض
+
+                        <i class="fa-solid fa-arrow-left"></i>
+
+                    </button>
+
+                </div>
+
+
+                <div class="promo-emoji">🎁</div>
+
+                <span class="promo-deco">★</span>
+
+            </article>
+
+
+
+            <!-- العرض الثاني -->
+            <article class="promo-card promo-purple">
+
+                <div class="promo-copy">
+
+                    <span class="promo-label">
+                        وصل حديثاً
+                    </span>
+
+                    <h3>
+                        ألعاب جديدة
+                        <br>
+                        ومغامرات أكتر!
+                    </h3>
+
+                    <p>
+                        اكتشف آخر الألعاب اللي وصلت
+                    </p>
+
+                    <button onclick="filterCat('الكل')">
+
+                        اكتشف الجديد
+
+                        <i class="fa-solid fa-arrow-left"></i>
+
+                    </button>
+
+                </div>
+
+
+                <div class="promo-emoji">🚀</div>
+
+                <span class="promo-deco">✦</span>
+
+            </article>
+
+
+
+            <!-- العرض الثالث -->
+            <article class="promo-card promo-pink">
+
+                <div class="promo-copy">
+
+                    <span class="promo-label">
+                        اطلب بسهولة
+                    </span>
+
+                    <h3>
+                        لعبتك لحد
+                        <br>
+                        باب البيت
+                    </h3>
+
+                    <p>
+                        اطلب دلوقتي من خلال واتساب
+                    </p>
+
+                    <button onclick="openCart()">
+
+                        اطلب الآن
+
+                        <i class="fa-solid fa-arrow-left"></i>
+
+                    </button>
+
+                </div>
+
+
+                <div class="promo-emoji">🛒</div>
+
+                <span class="promo-deco">★</span>
+
+            </article>
+
+
+        </section>
+
+
+
+        <!-- المنتجات -->
+        <section
+            class="container products-section"
+            id="products"
+        >
+
+            <div class="section-heading product-heading">
+
+                <div>
+
+                    <span class="mini-label">
+                        اختياراتنا ليك
+                    </span>
+
+                    <h2 id="gridTitle">
+
+                        الألعاب الأكثر طلباً 🔥
+
+                    </h2>
+
+                </div>
+
+
+                <span class="product-note">
+
+                    كل يوم لعبة وفرحة جديدة!
+
+                </span>
+
+            </div>
+
+
+            <!-- المنتجات تظهر هنا -->
+            <div
+                class="product-grid"
+                id="grid"
+            >
+
+                <div class="empty-msg">
+
+                    ⏳ جاري تحميل الألعاب...
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- مميزات المتجر -->
+        <section class="trust-band">
+
+            <div class="container trust-grid">
+
+
+                <div class="trust-item">
+
+                    <span>
+                        <i class="fa-solid fa-truck-fast"></i>
+                    </span>
+
+                    <div>
+
+                        <b>شحن سريع</b>
+
+                        <small>لجميع المحافظات</small>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="trust-item">
+
+                    <span>
+                        <i class="fa-solid fa-box-open"></i>
+                    </span>
+
+                    <div>
+
+                        <b>إرجاع سهل</b>
+
+                        <small>خلال 30 يوم</small>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="trust-item">
+
+                    <span>
+                        <i class="fa-solid fa-money-bill-wave"></i>
+                    </span>
+
+                    <div>
+
+                        <b>دفع عند الاستلام</b>
+
+                        <small>ادفع لما تستلم</small>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="trust-item">
+
+                    <span>
+                        <i class="fa-brands fa-whatsapp"></i>
+                    </span>
+
+                    <div>
+
+                        <b>إحنا معاك</b>
+
+                        <small>دعم ومساعدة على واتساب</small>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- قسم اليوتيوب -->
+        <section class="container youtube-banner">
+
+            <div class="youtube-icon">
+
+                <i class="fa-brands fa-youtube"></i>
+
+            </div>
+
+
+            <div>
+
+                <span>اتفرج والعب معانا</span>
+
+                <h2>
+                    مغامرات لملم وتوتة مستنياك!
+                </h2>
+
+                <p>
+                    اشترك في القناة وشوف عالمنا مليان ضحك ومفاجآت.
+                </p>
+
+            </div>
+
+
+            <a
+                href="https://www.youtube.com/@لملموتوتة"
+                target="_blank"
+            >
+
+                اشترك في القناة
+
+                <i class="fa-solid fa-arrow-left"></i>
+
+            </a>
+
+        </section>
+
+
+    </main>
+
+
 
     <!-- الفوتر -->
-    <footer>
-        <div class="container">
-            <div class="f-grid">
-                <div class="f-col">
-                    <div class="f-logo"><i class="fas fa-star"></i> لملم وتوتة</div>
-                    <p>متجرك الأول لألعاب الأطفال الآمنة والممتعة. عالم كامل من المرح والإبداع لطفلك 🌟</p>
-                    <div class="socials">
-                        <a href="https://www.youtube.com/@%D9%84%D9%85%D9%84%D9%85%D9%88%D8%AA%D9%88%D8%AA%D9%87" target="_blank"><i class="fab fa-youtube"></i></a>
-                        <a href="#"><i class="fab fa-facebook-f"></i></a>
-                        <a href="#"><i class="fab fa-instagram"></i></a>
-                        <a href="https://wa.me/201279544201" target="_blank"><i class="fab fa-whatsapp"></i></a>
-                    </div>
-                </div>
-                <div class="f-col">
-                    <h4>تسوق</h4>
-                    <a onclick="filterCat('سيارات')">السيارات</a>
-                    <a onclick="filterCat('دباديب')">الدباديب</a>
-                    <a onclick="filterCat('ذكاء')">ألعاب الذكاء</a>
-                    <a onclick="filterCat('رسم')">الرسم والإبداع</a>
-                </div>
-                <div class="f-col">
-                    <h4>خدمة العملاء</h4>
-                    <a>سياسة الإرجاع</a>
-                    <a>الشحن والتوصيل</a>
-                    <a href="https://wa.me/201279544201" target="_blank">تواصل معنا</a>
-                </div>
-                <div class="f-col">
-                    <h4>تواصل معنا</h4>
-                    <p><i class="fas fa-phone" style="color:var(--gold2);margin-left:6px"></i> 01279544201</p>
-                    <p><i class="fab fa-whatsapp" style="color:var(--gold2);margin-left:6px"></i> واتساب متاح دائماً</p>
-                </div>
+    <footer class="site-footer">
+
+        <div class="container footer-grid">
+
+
+            <div class="footer-brand">
+
+                <a class="brand brand-footer" href="#">
+
+                    <span class="brand-star">★</span>
+
+                    <span class="brand-name">
+
+                        لملم <b>وتوتة</b>
+
+                        <small>عالم من اللعب والمرح</small>
+
+                    </span>
+
+                </a>
+
+
+                <p>
+
+                    متجرك لعالم من الألعاب والمرح.
+                    اختار لعبتك وخلي يومك مليان ضحك ومغامرات 💜
+
+                </p>
+
             </div>
-            <div class="f-bottom">
-                <span>© 2026 لملم وتوتة. جميع الحقوق محفوظة.</span>
-                <span>صُنع بحب 💜 للأطفال</span>
+
+
+
+            <div>
+
+                <h4>تسوق</h4>
+
+                <a onclick="filterCat('سيارات')">السيارات</a>
+
+                <a onclick="filterCat('دباديب')">الدباديب</a>
+
+                <a onclick="filterCat('ذكاء')">ألعاب الذكاء</a>
+
+                <a onclick="filterCat('تعليمية')">الألعاب التعليمية</a>
+
             </div>
+
+
+
+            <div>
+
+                <h4>مساعدة</h4>
+
+                <a href="https://wa.me/201279544201" target="_blank">
+                    تواصل معنا
+                </a>
+
+                <a href="https://wa.me/201279544201" target="_blank">
+                    الشحن والتوصيل
+                </a>
+
+                <a href="https://wa.me/201279544201" target="_blank">
+                    الأسئلة الشائعة
+                </a>
+
+            </div>
+
+
+
+            <div>
+
+                <h4>خليك قريب</h4>
+
+                <p>
+                    تابعنا وشوف كل جديد من لملم وتوتة.
+                </p>
+
+
+                <div class="footer-social">
+
+                    <a
+                        href="https://www.youtube.com/@لملموتوتة"
+                        target="_blank"
+                    >
+
+                        <i class="fa-brands fa-youtube"></i>
+
+                    </a>
+
+
+                    <a
+                        href="https://wa.me/201279544201"
+                        target="_blank"
+                    >
+
+                        <i class="fa-brands fa-whatsapp"></i>
+
+                    </a>
+
+                </div>
+
+
+                <p class="footer-phone">
+                    01279544201
+                </p>
+
+            </div>
+
+
         </div>
+
+
+        <div class="container footer-bottom">
+
+            <span>
+                © 2026 لملم وتوتة. جميع الحقوق محفوظة.
+            </span>
+
+            <span>
+                صُنع بحب 💜 للأطفال
+            </span>
+
+        </div>
+
     </footer>
 
-    <!-- سلة التسوق -->
-    <div class="modal" id="cartModal">
-        <div class="m-box">
-            <div class="m-head">
-                <h3>🛒 سلة التسوق</h3>
-                <button class="m-close" onclick="closeCart()">×</button>
+
+
+    <!-- نافذة سلة التسوق -->
+    <div
+        class="modal"
+        id="cartModal"
+        onclick="if(event.target===this)closeCart()"
+    >
+
+        <div class="cart-panel">
+
+
+            <div class="cart-head">
+
+                <div>
+
+                    <span>سلتك الحلوة</span>
+
+                    <h3>مشترياتك 🛒</h3>
+
+                </div>
+
+
+                <button
+                    class="close-btn"
+                    onclick="closeCart()"
+                >
+                    ×
+                </button>
+
             </div>
+
+
+            <!-- المنتجات الموجودة في السلة -->
             <div id="cartItems"></div>
-            <div class="total" id="cartTotal">الإجمالي: 0 جنيه</div>
-            <div id="checkoutSection" style="display:none">
-                <h4 style="margin-bottom:12px;font-weight:900;color:var(--purple)">📝 بيانات التوصيل</h4>
-                <form class="fo" onsubmit="return sendOrder(event)">
-                    <input type="text" id="custName" placeholder="الاسم بالكامل *" required>
-                    <input type="tel" id="custPhone" placeholder="رقم الموبايل *" required>
-                    <input type="text" id="custCity" placeholder="المحافظة / المدينة *" required>
-                    <textarea id="custAddress" placeholder="العنوان بالتفصيل *" rows="2" required></textarea>
-                    <textarea id="custNotes" placeholder="ملاحظات (اختياري)" rows="2"></textarea>
-                    <button type="submit" class="wa-btn"><i class="fab fa-whatsapp"></i> إرسال الطلب عبر واتساب</button>
-                </form>
+
+
+            <!-- الإجمالي -->
+            <div
+                class="cart-total"
+                id="cartTotal"
+            >
+                الإجمالي: 0 جنيه
             </div>
+
+
+            <!-- إتمام الطلب -->
+            <div
+                id="checkoutSection"
+                class="checkout-section"
+                style="display:none"
+            >
+
+                <h4>بيانات التوصيل</h4>
+
+
+                <form
+                    class="checkout-form"
+                    onsubmit="return sendOrder(event)"
+                >
+
+                    <input
+                        type="text"
+                        id="custName"
+                        placeholder="الاسم بالكامل *"
+                        required
+                    >
+
+
+                    <input
+                        type="tel"
+                        id="custPhone"
+                        placeholder="رقم الموبايل *"
+                        required
+                    >
+
+
+                    <input
+                        type="text"
+                        id="custCity"
+                        placeholder="المحافظة / المدينة *"
+                        required
+                    >
+
+
+                    <textarea
+                        id="custAddress"
+                        placeholder="العنوان بالتفصيل *"
+                        rows="2"
+                        required
+                    ></textarea>
+
+
+                    <textarea
+                        id="custNotes"
+                        placeholder="ملاحظات (اختياري)"
+                        rows="2"
+                    ></textarea>
+
+
+                    <button
+                        type="submit"
+                        class="whatsapp-submit"
+                    >
+
+                        <i class="fa-brands fa-whatsapp"></i>
+
+                        إرسال الطلب عبر واتساب
+
+                    </button>
+
+                </form>
+
+            </div>
+
+
         </div>
+
     </div>
 
-    <div class="toast" id="toast"></div>
+
+
+    <!-- رسائل التنبيه -->
+    <div
+        class="toast"
+        id="toast"
+    ></div>
+
+
+
+    <!-- ملف JavaScript -->
     <script src="script.js"></script>
+
+
 </body>
+
 </html>
